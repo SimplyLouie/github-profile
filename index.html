@@ -6,25 +6,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta Tags -->
-  <title>Louie Mendez | FullStack Web Developer</title>
-  <meta name="title" content="Louie Mendez | FullStack Web Developer" />
+  <title>Louie Mendez | Web Apps &amp; Automations</title>
+  <meta name="title" content="Louie Mendez | Web Apps &amp; Automations" />
   <meta name="description"
-    content="I design and build hand-crafted, high-performance websites. Custom web development based in Cebu, Philippines." />
+    content="I build custom web applications and business automations — hand-crafted, fast, and secure. Backed by 7+ years of enterprise IT and identity experience. Cebu, Philippines." />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://simplylouie.github.io/louie-mendez/" />
-  <meta property="og:title" content="Louie Mendez | FullStack Web Developer" />
+  <meta property="og:title" content="Louie Mendez | Web Apps &amp; Automations" />
   <meta property="og:description"
-    content="I design and build hand-crafted, high-performance websites. Custom web development based in Cebu, Philippines." />
+    content="I build custom web applications and business automations — hand-crafted, fast, and secure. Backed by 7+ years of enterprise IT and identity experience. Cebu, Philippines." />
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/254399754?v=4" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://simplylouie.github.io/louie-mendez/" />
-  <meta property="twitter:title" content="Louie Mendez | FullStack Web Developer" />
+  <meta property="twitter:title" content="Louie Mendez | Web Apps &amp; Automations" />
   <meta property="twitter:description"
-    content="I design and build hand-crafted, high-performance websites. Custom web development based in Cebu, Philippines." />
+    content="I build custom web applications and business automations — hand-crafted, fast, and secure. Backed by 7+ years of enterprise IT and identity experience. Cebu, Philippines." />
   <meta property="twitter:image" content="https://avatars.githubusercontent.com/u/254399754?v=4" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1247,6 +1247,269 @@
     }
 
     /* ════════════════════════════════════════
+     STATS ROW
+  ════════════════════════════════════════ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      transition: all .3s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .stat-card:hover {
+      border-color: rgba(88, 166, 255, .4);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(88, 166, 255, .1);
+    }
+
+    .stat-num {
+      font-family: 'Fira Code', monospace;
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #58a6ff, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--tm);
+    }
+
+    /* ════════════════════════════════════════
+     EXPERIENCE TIMELINE
+  ════════════════════════════════════════ */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--a1), var(--a2), var(--border));
+      border-radius: 2px;
+      opacity: .4;
+    }
+
+    .tl-item {
+      position: relative;
+      padding-bottom: 32px;
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -28px;
+      top: 5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 2px solid var(--a1);
+      transition: all .3s;
+    }
+
+    .tl-item:hover .tl-dot {
+      background: var(--a1);
+      box-shadow: 0 0 16px rgba(88, 166, 255, .6);
+      transform: scale(1.15);
+    }
+
+    .tl-item.tl-current .tl-dot {
+      border-color: var(--a3);
+      animation: statusPulse 2s ease-in-out infinite;
+    }
+
+    .tl-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+      margin-bottom: 4px;
+    }
+
+    .tl-role {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--tp);
+      letter-spacing: -.2px;
+    }
+
+    .tl-date {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--a1);
+      background: rgba(88, 166, 255, .08);
+      border: 1px solid rgba(88, 166, 255, .2);
+      padding: 2px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .tl-date-current {
+      color: var(--a3);
+      background: rgba(52, 211, 153, .08);
+      border-color: rgba(52, 211, 153, .25);
+    }
+
+    .tl-company {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--a2);
+      margin-bottom: 8px;
+    }
+
+    .tl-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tl-points li {
+      font-size: 13px;
+      color: var(--ts);
+      line-height: 1.6;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .tl-points li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--a1);
+    }
+
+    .tl-edu {
+      margin-top: 28px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--ts);
+      transition: border-color .3s;
+    }
+
+    .tl-edu:hover {
+      border-color: rgba(167, 139, 250, .4);
+    }
+
+    .tl-edu-icon {
+      font-size: 22px;
+    }
+
+    .tl-edu strong {
+      color: var(--tp);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* ════════════════════════════════════════
+     IDENTITY & AUTOMATION CARDS
+  ════════════════════════════════════════ */
+    .auto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .auto-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: all .3s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .auto-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--card-accent, #58a6ff), transparent);
+      opacity: .7;
+    }
+
+    .auto-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-accent, var(--a1));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, .35);
+    }
+
+    .auto-icon {
+      font-size: 24px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .auto-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--tp);
+      margin-bottom: 6px;
+    }
+
+    .auto-desc {
+      font-size: 12.5px;
+      color: var(--ts);
+      line-height: 1.65;
+    }
+
+    /* ════════════════════════════════════════
+     GITHUB STATS
+  ════════════════════════════════════════ */
+    .gh-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .gh-stats img {
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: border-color .3s, transform .3s;
+    }
+
+    .gh-stats img:hover {
+      border-color: rgba(88, 166, 255, .4);
+      transform: translateY(-3px);
+    }
+
+    /* ════════════════════════════════════════
      RESPONSIVE
   ════════════════════════════════════════ */
     @media(max-width:600px) {
@@ -1262,6 +1525,17 @@
         grid-template-columns: 1fr 1fr;
       }
 
+      .timeline {
+        padding-left: 24px;
+      }
+
+      .tl-dot {
+        left: -24px;
+      }
+    }
+
+    /* disable custom cursor on touch / coarse-pointer devices */
+    @media (hover: none), (pointer: coarse) {
       body {
         cursor: auto;
       }
@@ -1311,9 +1585,10 @@
       </div>
 
       <div class="hero-badges">
-        <span class="badge badge-green">✅ Open to Work</span>
+        <span class="badge badge-green">✅ Accepting New Projects</span>
         <span class="badge badge-blue">📍 Cebu, Philippines</span>
-        <span class="badge badge-purple">💻 Custom Web Solutions</span>
+        <span class="badge badge-purple">💻 Custom Web Applications</span>
+        <span class="badge badge-blue">⚡ Business Automations</span>
       </div>
 
       <div class="social-links">
@@ -1365,7 +1640,7 @@
     <section class="section reveal">
       <div class="section-header">
         <span class="section-icon">🤔</span>
-        <h2 class="section-title">Why Hire Me?</h2>
+        <h2 class="section-title">Why Work With Me?</h2>
         <div class="section-line"></div>
       </div>
       <div class="about-card">
@@ -1377,11 +1652,126 @@
         dozen plugins you don't need. It's going to load incredibly fast, look exactly the way we design it, and be
         built secure from day one. No cookie-cutter layouts. Just hand-crafted, modern web development that gets the job
         done.
+        <br><br>
+        And I'm not just a developer — I bring <strong>7+ years of enterprise IT experience</strong> supporting global
+        organizations across identity access management, device management, and automation. When I say "built secure
+        from day one," it's because securing systems is literally my day job.
         <div class="about-meta stagger">
           <div class="meta-item"><span>📍</span><span>Cebu, Philippines</span></div>
           <div class="meta-item"><span>💻</span><span>Hand-coded, custom development</span></div>
           <div class="meta-item"><span>🚀</span><span>Obsessed with fast load times</span></div>
           <div class="meta-item"><span>🔒</span><span>Built secure from the ground up</span></div>
+        </div>
+      </div>
+
+      <div class="stats-grid stagger">
+        <div class="stat-card">
+          <span class="stat-num" data-count="7" data-suffix="+">0</span>
+          <span class="stat-label">Years in IT</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-count="5" data-suffix="">0</span>
+          <span class="stat-label">Global Regions Supported</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-count="3" data-suffix="">0</span>
+          <span class="stat-label">MDM Platforms Managed</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-count="24" data-suffix="/7">0</span>
+          <span class="stat-label">Support Operations</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ EXPERIENCE ══ -->
+    <section class="section reveal">
+      <div class="section-header">
+        <span class="section-icon">💼</span>
+        <h2 class="section-title">Battle-Tested Experience</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <p style="font-size:13.5px; color:var(--ts); line-height:1.7; margin-bottom:24px;">
+        This isn't a side hustle learned from YouTube tutorials. Everything I build for clients is backed by 7+ years
+        of running enterprise IT, identity, and automation for global companies:
+      </p>
+
+      <div class="timeline">
+        <div class="tl-item tl-current">
+          <span class="tl-dot"></span>
+          <div class="tl-header">
+            <span class="tl-role">IT Senior Administrator</span>
+            <span class="tl-date tl-date-current">Sep 2025 – Present</span>
+          </div>
+          <div class="tl-company">Guesty Philippines Corporation</div>
+          <ul class="tl-points">
+            <li>Manage Apple &amp; Windows device fleets with JAMF, Kandji, and JumpCloud MDM</li>
+            <li>Administer company-wide access and integrations through Okta</li>
+            <li>Automate onboarding and offboarding processes end to end</li>
+            <li>Provide Tier 2 support for global teams across Israel, Spain, USA, Australia, and PH</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-header">
+            <span class="tl-role">IT Administrator</span>
+            <span class="tl-date">Jul 2023 – Sep 2025</span>
+          </div>
+          <div class="tl-company">Guesty Philippines Corporation</div>
+          <ul class="tl-points">
+            <li>Managed SaaS access, provisioning, and IT asset lifecycle tracking</li>
+            <li>Handled IT budget allocation per department</li>
+            <li>Delivered first-line 24/7 support through ticketing systems</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-header">
+            <span class="tl-role">IT Site Lead</span>
+            <span class="tl-date">May 2022 – Jul 2023</span>
+          </div>
+          <div class="tl-company">MicroSourcing (Probe Group)</div>
+          <ul class="tl-points">
+            <li>Led 24/7 IT support operations across two Cebu sites</li>
+            <li>Designed and maintained network infrastructure</li>
+            <li>Managed IT assets and ensured ITSM compliance and service quality</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-header">
+            <span class="tl-role">NOC Support</span>
+            <span class="tl-date">Jun 2019 – May 2022</span>
+          </div>
+          <div class="tl-company">Probe Group</div>
+          <ul class="tl-points">
+            <li>SCCM imaging, application deployment, patching, and backups</li>
+            <li>Active Directory group and security management</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-header">
+            <span class="tl-role">IT Helpdesk</span>
+            <span class="tl-date">May 2018 – Jun 2019</span>
+          </div>
+          <div class="tl-company">Crown Regency Hotel &amp; Towers</div>
+          <ul class="tl-points">
+            <li>First-line IT support via phone, chat, and remote tools</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-edu">
+        <span class="tl-edu-icon">🎓</span>
+        <div>
+          <strong>BS in Information Technology</strong>
+          AMA Computer Learning Center · 2014 – 2018
         </div>
       </div>
     </section>
@@ -1437,6 +1827,19 @@
       </div>
 
       <div class="tech-group">
+        <div class="tech-group-title">IT &amp; Device Management</div>
+        <div class="tech-pills" id="pills-itops">
+          <span class="pill"><span class="pill-dot" style="background:#f5a623"></span>JAMF</span>
+          <span class="pill"><span class="pill-dot" style="background:#7c3aed"></span>Kandji</span>
+          <span class="pill"><span class="pill-dot" style="background:#14b8a6"></span>JumpCloud</span>
+          <span class="pill"><span class="pill-dot" style="background:#0078d6"></span>Active Directory</span>
+          <span class="pill"><span class="pill-dot" style="background:#5c6bc0"></span>SCCM</span>
+          <span class="pill"><span class="pill-dot" style="background:#4285f4"></span>Google Workspace</span>
+          <span class="pill"><span class="pill-dot" style="background:#8b949e"></span>IT Asset Management</span>
+        </div>
+      </div>
+
+      <div class="tech-group">
         <div class="tech-group-title">Cloud &amp; DevOps</div>
         <div class="tech-pills" id="pills-cloud">
           <span class="pill"><span class="pill-dot" style="background:#4285f4"></span>Google Cloud</span>
@@ -1448,28 +1851,82 @@
       </div>
     </section>
 
+    <!-- ══ IDENTITY & AUTOMATION ══ -->
+    <section class="section reveal">
+      <div class="section-header">
+        <span class="section-icon">⚡</span>
+        <h2 class="section-title">Automations I Can Build For You</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="auto-grid stagger">
+        <div class="auto-card" style="--card-accent:#a78bfa">
+          <span class="auto-icon">🔄</span>
+          <div class="auto-title">Workflow Automation</div>
+          <div class="auto-desc">Repetitive tasks eating your team's time? I build automated workflows with n8n,
+            Make.com, and Okta Workflows that run 24/7 — data syncing, notifications, approvals, reporting.</div>
+        </div>
+        <div class="auto-card" style="--card-accent:#58a6ff">
+          <span class="auto-icon">🔗</span>
+          <div class="auto-title">App Integrations</div>
+          <div class="auto-desc">Connect the tools you already use — Slack, Google Workspace, Microsoft 365, CRMs,
+            spreadsheets, and custom APIs — so data flows automatically instead of being copy-pasted.</div>
+        </div>
+        <div class="auto-card" style="--card-accent:#34d399">
+          <span class="auto-icon">👥</span>
+          <div class="auto-title">Employee Onboarding &amp; Offboarding</div>
+          <div class="auto-desc">End-to-end joiner/leaver automation — account creation, app provisioning, access
+            revocation. I run these at enterprise scale with Okta as my day job.</div>
+        </div>
+        <div class="auto-card" style="--card-accent:#fb7185">
+          <span class="auto-icon">🔐</span>
+          <div class="auto-title">Identity &amp; SaaS Management</div>
+          <div class="auto-desc">SSO, SAML/OIDC, SCIM provisioning, and SaaS access governance — secure, streamlined
+            access to every tool your business runs on.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ GITHUB STATS ══ -->
+    <section class="section reveal">
+      <div class="section-header">
+        <span class="section-icon">📊</span>
+        <h2 class="section-title">GitHub Activity</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="gh-stats">
+        <img
+          src="https://github-readme-stats.vercel.app/api?username=SimplyLouie&show_icons=true&hide_border=true&bg_color=161b22&title_color=58a6ff&text_color=8b949e&icon_color=a78bfa&ring_color=58a6ff"
+          alt="Louie Mendez GitHub stats" loading="lazy" height="165" />
+        <img
+          src="https://github-readme-stats.vercel.app/api/top-langs/?username=SimplyLouie&layout=compact&hide_border=true&bg_color=161b22&title_color=58a6ff&text_color=8b949e"
+          alt="Most used languages" loading="lazy" height="165" />
+      </div>
+    </section>
+
     <!-- ══ NEED A WEBSITE ══ -->
     <section class="section reveal" id="build-website">
       <div class="section-header">
         <span class="section-icon">🌐</span>
-        <h2 class="section-title">Need a Website?</h2>
+        <h2 class="section-title">Need a Website or an Automation?</h2>
         <div class="section-line"></div>
       </div>
 
       <div class="build-hero">
         <div class="build-hero-title">I Can Build That For You</div>
         <p class="build-hero-sub">
-          From landing pages to full-stack web apps — I design and develop modern, performant websites using the
-          technologies I work with every day.
+          From landing pages to full-stack web apps to business automations that save you hours every week — I design,
+          develop, and connect it all using the technologies I work with every day.
         </p>
 
         <!-- FullStack Website Mockup -->
+        <!-- TODO: replace this wireframe mockup with a carousel of real project screenshots inside this same browser frame -->
         <div class="code-terminal" style="background: var(--bg); overflow: hidden; padding-bottom: 0;">
           <div class="terminal-bar">
             <span class="t-dot t-red"></span>
             <span class="t-dot t-yellow"></span>
             <span class="t-dot t-green"></span>
-            <span class="terminal-label">you-website-app.com</span>
+            <span class="terminal-label">your-website-app.com</span>
           </div>
           <div class="mockup-body" style="padding: 0; user-select: none;">
             <!-- Mock Navbar -->
@@ -1556,6 +2013,11 @@
         <a class="build-cta" href="mailto:hello@mendezdev.online" id="build-cta-btn">
           <span class="cta-icon">✉️</span> Let's Build Together
         </a>
+        <p style="margin-top:18px; font-size:13px; color:var(--ts);">
+          Want to see finished work first?
+          <a href="https://louie.mendezdev.online/" target="_blank" rel="noopener"
+            style="color:var(--a1); text-decoration:none; font-weight:600;">Browse my portfolio →</a>
+        </p>
       </div>
     </section>
 
@@ -1694,7 +2156,7 @@
     /* ════════════════════════════════════════
        TYPEWRITER EFFECT
     ════════════════════════════════════════ */
-    const phrases = ['UI/UX Enthusiast', 'Performance Optimizer', 'Creative Coder', 'Frontend Specialist', 'Backend Architect'];
+    const phrases = ['Web Application Builder', 'Automation Specialist', 'Okta Workflows Builder', 'Integration Expert', 'Performance Optimizer'];
     let pIdx = 0, cIdx = 0, deleting = false;
     const tw = document.getElementById('typewriter-text');
     function typewrite() {
@@ -1752,6 +2214,29 @@
       });
     }, { threshold: .15 });
     document.querySelectorAll('.tech-pills').forEach(g => pillObs.observe(g));
+
+    /* ════════════════════════════════════════
+     STAT COUNT-UP (on reveal)
+    ════════════════════════════════════════ */
+    const statObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1200;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        statObs.unobserve(el);
+      });
+    }, { threshold: .6 });
+    document.querySelectorAll('.stat-num').forEach(el => statObs.observe(el));
 
     /* ════════════════════════════════════════
      SECTION LINE REVEAL
